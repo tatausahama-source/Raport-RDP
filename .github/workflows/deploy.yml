@@ -28,7 +28,7 @@ jobs:
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then
-            npm ci --no-audit --no-fund
+            npm ci --no-audit --no-fund --legacy-peer-deps
           else
             npm install --no-audit --no-fund --legacy-peer-deps
           fi
