@@ -1,0 +1,6 @@
+{
+  "name": "RAPOR DIGITAL PESANTREN MA-PPQ ASSALAAM",
+  "description": "Sistem Informasi Penilaian Akademik, Kepesantrenan, Tahfidz Al-Qur'an, dan Pembinaan Santri — Madrasah Aliyah Pondok Pesantren Qur'an Assalaam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
