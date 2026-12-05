@@ -31,6 +31,7 @@ import {
   X,
 } from 'lucide-react';
 import type { AcademicYear, Institution, Semester, UserProfile } from '../types';
+import { resolveAssetUrl } from '../utils/api';
 
 export type NavRoute =
   | 'dashboard'
@@ -364,7 +365,7 @@ export function Layout({
 
             <div className="flex items-center gap-2.5 min-w-0">
               <img
-                src={institution?.logo_url || '/src/assets/images/logo_assalaam_1796444498704.jpg'}
+                src={resolveAssetUrl(institution?.logo_url)}
                 alt="Logo"
                 referrerPolicy="no-referrer"
                 className="h-8 w-8 rounded-md bg-white p-0.5 object-contain shrink-0"

@@ -13,6 +13,19 @@ export function setUnauthorizedHandler(fn: () => void): void {
   onUnauthorizedHandler = fn;
 }
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+
+export function resolveAssetUrl(
+  url?: string | null,
+  fallback = './src/assets/images/logo_assalaam_1796444498704.jpg'
+): string {
+  const target = (url || '').trim() || fallback;
+  if (target.startsWith('/src/assets/')) {
+    return `.${target}`;
+  }
+  return target;
+}
+
 export async function apiRequest<T = unknown>(url: string, options: RequestInit = {}): Promise<T> {
   const headers = new Headers(options.headers || {});
   if (!headers.has('Content-Type') && options.body && !(options.body instanceof FormData)) {
@@ -22,7 +35,8 @@ export async function apiRequest<T = unknown>(url: string, options: RequestInit 
     headers.set('Authorization', `Bearer ${memoryAuthToken}`);
   }
 
-  const res = await fetch(url, { ...options, headers });
+  const targetUrl = url.startsWith('/api/') && API_BASE ? `${API_BASE}${url}` : url;
+  const res = await fetch(targetUrl, { ...options, headers });
   if (res.status === 401 && memoryAuthToken && onUnauthorizedHandler) {
     onUnauthorizedHandler();
   }

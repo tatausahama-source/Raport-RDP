@@ -11,7 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import type { AcademicYear, Institution, Semester, UserProfile } from '../types';
-import { apiRequest, setAuthToken } from '../utils/api';
+import { apiRequest, resolveAssetUrl, setAuthToken } from '../utils/api';
 
 interface LoginPageProps {
   onLoginSuccess: (payload: {
@@ -28,7 +28,7 @@ export function LoginPage({ onLoginSuccess, notify }: LoginPageProps) {
     name: "Madrasah Aliyah Pondok Pesantren Qur'an Assalaam",
     tagline: 'NYANTRI - NYAKOLA - NYANTIKA',
     slogan: 'Mencetak Generasi Qurani Berprestasi.',
-    logo_url: '/src/assets/images/logo_assalaam_1796444498704.jpg',
+    logo_url: './src/assets/images/logo_assalaam_1796444498704.jpg',
   });
   const [years, setYears] = useState<AcademicYear[]>([]);
   const [semesters, setSemesters] = useState<Semester[]>([]);
@@ -36,6 +36,7 @@ export function LoginPage({ onLoginSuccess, notify }: LoginPageProps) {
   const [selectedSemesterId, setSelectedSemesterId] = useState<number>(0);
 
   const [needsBootstrap, setNeedsBootstrap] = useState(false);
+  const [backendUnavailable, setBackendUnavailable] = useState(false);
   const [bootstrapAdminPw, setBootstrapAdminPw] = useState('');
   const [bootstrapDemoPw, setBootstrapDemoPw] = useState('');
   const [bootstrapLoading, setBootstrapLoading] = useState(false);
@@ -69,9 +70,10 @@ export function LoginPage({ onLoginSuccess, notify }: LoginPageProps) {
         if (activeY) setSelectedYearId(activeY.id);
         if (activeS) setSelectedSemesterId(activeS.id);
         setNeedsBootstrap(boot.needsBootstrap);
+        setBackendUnavailable(false);
       })
       .catch(() => {
-        // Initial load handled gracefully
+        setBackendUnavailable(true);
       });
   }, []);
 
@@ -195,7 +197,7 @@ export function LoginPage({ onLoginSuccess, notify }: LoginPageProps) {
             <div className="flex items-center gap-4">
               <div className="h-14 w-14 rounded-xl bg-white p-1.5 shadow-md shrink-0 overflow-hidden flex items-center justify-center">
                 <img
-                  src={institution.logo_url || '/src/assets/images/logo_assalaam_1796444498704.jpg'}
+                  src={resolveAssetUrl(institution.logo_url)}
                   alt="Logo MA-PPQ Assalaam"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-contain"
@@ -227,7 +229,7 @@ export function LoginPage({ onLoginSuccess, notify }: LoginPageProps) {
               <div className="md:col-span-6">
                 <div className="relative overflow-hidden rounded-xl border border-emerald-400/20 bg-emerald-950/40 shadow-lg aspect-[4/3]">
                   <img
-                    src="/src/assets/images/login_madrasah_illustration_1796444499917.jpg"
+                    src="./src/assets/images/login_madrasah_illustration_1796444499917.jpg"
                     alt="Ilustrasi Madrasah dan Santri MA-PPQ Assalaam"
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover"
@@ -287,7 +289,7 @@ export function LoginPage({ onLoginSuccess, notify }: LoginPageProps) {
             <div className="mb-7">
               <div className="flex items-center gap-3 mb-4">
                 <img
-                  src={institution.logo_url || '/src/assets/images/logo_assalaam_1796444498704.jpg'}
+                  src={resolveAssetUrl(institution.logo_url)}
                   alt="Logo"
                   referrerPolicy="no-referrer"
                   className="h-11 w-11 rounded-lg border border-slate-200 object-contain p-1"
@@ -299,6 +301,15 @@ export function LoginPage({ onLoginSuccess, notify }: LoginPageProps) {
               </div>
               <p className="text-sm text-slate-600">Silahkan login menggunakan akun Anda</p>
             </div>
+
+            {backendUnavailable && (
+              <div className="mb-5 rounded-lg border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900 space-y-1">
+                <p className="font-bold">Server Backend &amp; Database SQLite Belum Terhubung</p>
+                <p className="leading-relaxed">
+                  Hosting statis (seperti GitHub Pages) hanya menampilkan antarmuka web. Untuk login dan menyimpan nilai ke database, jalankan server Node.js (<span className="font-mono">npm start</span>) atau atur <span className="font-mono">VITE_API_BASE_URL</span> ke URL backend Anda.
+                </p>
+              </div>
+            )}
 
             {needsBootstrap && (
               <form

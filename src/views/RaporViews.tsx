@@ -17,7 +17,7 @@ import {
   Upload,
 } from 'lucide-react';
 import type { MasterDataBundle, ReportSettings, Student, Subject, UserProfile } from '../types';
-import { apiRequest } from '../utils/api';
+import { apiRequest, resolveAssetUrl } from '../utils/api';
 import { downloadOfficialTemplate, exportRowsToExcel, parseExcelFile } from '../utils/excel';
 import { generateRaporPdf, type RaporPrintResponse } from '../utils/pdfRapor';
 
@@ -1194,7 +1194,7 @@ export function CetakRaporView({ user, master, activeYearId, activeSemesterId, n
       >
         {bundle.reportSettings.show_watermark === 1 && (
           <img
-            src={inst.logo_url || '/src/assets/images/logo_assalaam_1796444498704.jpg'}
+            src={resolveAssetUrl(inst.logo_url)}
             alt=""
             referrerPolicy="no-referrer"
             className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-72 object-contain opacity-[0.06]"
@@ -1204,7 +1204,7 @@ export function CetakRaporView({ user, master, activeYearId, activeSemesterId, n
           {/* Kop Rapor */}
           <div className="flex items-center gap-4 border-b-2 border-[#0B5D3B] pb-3 mb-5">
             <img
-              src={inst.logo_url || '/src/assets/images/logo_assalaam_1796444498704.jpg'}
+              src={resolveAssetUrl(inst.logo_url)}
               alt="Logo"
               referrerPolicy="no-referrer"
               className="h-16 w-16 object-contain shrink-0"

@@ -1,6 +1,7 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import type { Institution, ReportSettings } from '../types';
+import { resolveAssetUrl } from './api';
 
 export interface RaporBundleItem {
   student: Record<string, unknown>;
@@ -104,11 +105,12 @@ export async function generateRaporPdf(
     format: 'a4',
   });
 
-  const logoImg = await loadImageAsDataUrl(institution.logo_url, 1);
-  const watermarkImg = reportSettings.show_watermark ? await loadImageAsDataUrl(institution.logo_url, 0.08) : null;
-  const headSigImg = await loadImageAsDataUrl(institution.headmaster_sig_url, 1);
-  const pesSigImg = await loadImageAsDataUrl(institution.pesantren_sig_url, 1);
-  const stampImg = await loadImageAsDataUrl(institution.stamp_url, 0.85);
+  const logoSrc = resolveAssetUrl(institution.logo_url);
+  const logoImg = await loadImageAsDataUrl(logoSrc, 1);
+  const watermarkImg = reportSettings.show_watermark ? await loadImageAsDataUrl(logoSrc, 0.08) : null;
+  const headSigImg = await loadImageAsDataUrl(resolveAssetUrl(institution.headmaster_sig_url, ''), 1);
+  const pesSigImg = await loadImageAsDataUrl(resolveAssetUrl(institution.pesantren_sig_url, ''), 1);
+  const stampImg = await loadImageAsDataUrl(resolveAssetUrl(institution.stamp_url, ''), 0.85);
 
   const pageW = doc.internal.pageSize.getWidth();
   const pageH = doc.internal.pageSize.getHeight();
