@@ -1450,7 +1450,7 @@ export function CetakRaporView({ user, master, activeYearId, activeSemesterId, n
                 <p>Ketua Pesantren</p>
                 <div className="h-14 flex items-center justify-center">
                   {inst.pesantren_sig_url && (
-                    <img src={inst.pesantren_sig_url} alt="TTD" className="max-h-12 object-contain" />
+                    <img src={resolveAssetUrl(inst.pesantren_sig_url, '')} alt="TTD" className="max-h-12 object-contain" />
                   )}
                 </div>
                 <p className="font-semibold border-t border-slate-400 pt-1">{inst.pesantren_head_name}</p>
@@ -1461,10 +1461,10 @@ export function CetakRaporView({ user, master, activeYearId, activeSemesterId, n
                 <p>Kepala Madrasah</p>
                 <div className="h-14 flex items-center justify-center relative">
                   {inst.stamp_url && (
-                    <img src={inst.stamp_url} alt="Stempel" className="max-h-12 opacity-80 object-contain mr-1" />
+                    <img src={resolveAssetUrl(inst.stamp_url, '')} alt="Stempel" className="max-h-12 opacity-80 object-contain mr-1" />
                   )}
                   {inst.headmaster_sig_url && (
-                    <img src={inst.headmaster_sig_url} alt="TTD" className="max-h-12 object-contain" />
+                    <img src={resolveAssetUrl(inst.headmaster_sig_url, '')} alt="TTD" className="max-h-12 object-contain" />
                   )}
                 </div>
                 <p className="font-semibold border-t border-slate-400 pt-1">{inst.headmaster_name}</p>

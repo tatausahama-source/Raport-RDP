@@ -1,7 +1,7 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Check, Plus, RefreshCw, Save, Upload } from 'lucide-react';
 import type { Institution, MasterDataBundle } from '../types';
-import { apiRequest, fileToSafeImageDataUrl } from '../utils/api';
+import { apiRequest, fileToSafeImageDataUrl, resolveAssetUrl } from '../utils/api';
 
 interface InstitutionProfileViewProps {
   mode: 'madrasah' | 'pesantren' | 'lembaga';
@@ -161,7 +161,7 @@ export function InstitutionProfileView({
               <div className="my-3 h-24 rounded-md border border-dashed border-slate-300 bg-white flex items-center justify-center overflow-hidden p-2">
                 {form[asset.field] ? (
                   <img
-                    src={form[asset.field]}
+                    src={resolveAssetUrl(form[asset.field], '')}
                     alt={asset.label}
                     referrerPolicy="no-referrer"
                     className="max-h-full max-w-full object-contain"
